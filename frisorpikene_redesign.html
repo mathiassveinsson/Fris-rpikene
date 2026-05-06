@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  :root {
+    --cream: #F5F0E8;
+    --warm-black: #1A1410;
+    --terracotta: #C4633A;
+    --blush: #E8C5B0;
+    --sage: #8A9E8C;
+    --gold: #C9A96E;
+    --text-muted: #6B5F56;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--cream);
+    color: var(--warm-black);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem 4rem;
+    mix-blend-mode: normal;
+    transition: background 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(245,240,232,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(196,99,58,0.15);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.02em;
+    color: var(--warm-black);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--warm-black); text-decoration: none; font-weight: 400;
+    position: relative; padding-bottom: 2px;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px;
+    background: var(--terracotta); transition: width 0.3s;
+  }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-book {
+    font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase;
+    background: var(--terracotta); color: white; text-decoration: none;
+    padding: 0.7rem 1.6rem; border-radius: 0;
+    transition: background 0.3s;
+  }
+  .nav-book:hover { background: var(--warm-black); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 8rem 4rem 5rem;
+    position: relative; z-index: 2;
+  }
+  .hero-tag {
+    font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--terracotta); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-tag::before {
+    content: ''; width: 2.5rem; height: 1px; background: var(--terracotta);
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    font-weight: 400;
+    margin-bottom: 2rem;
+  }
+  h1 em {
+    font-style: italic; color: var(--terracotta);
+  }
+  .hero-desc {
+    font-size: 1.05rem; line-height: 1.7; color: var(--text-muted);
+    max-width: 380px; margin-bottom: 3rem;
+    font-weight: 300;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; align-items: center;
+  }
+  .btn-primary {
+    background: var(--warm-black); color: var(--cream);
+    padding: 1rem 2.5rem; text-decoration: none;
+    font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase;
+    font-weight: 400;
+    transition: all 0.3s;
+  }
+  .btn-primary:hover { background: var(--terracotta); }
+  .btn-secondary {
+    font-size: 0.82rem; letter-spacing: 0.08em;
+    color: var(--text-muted); text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: color 0.3s;
+  }
+  .btn-secondary:hover { color: var(--terracotta); }
+  .arrow { font-size: 1.1rem; }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+    background: var(--blush);
+  }
+  .hero-img-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(160deg, #E8C5B0 0%, #D4A882 40%, #C49068 70%, #A8754F 100%);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 1rem;
+    position: relative;
+  }
+  .hero-img-placeholder::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C49068' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .img-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; font-style: italic;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: -0.02em; line-height: 1;
+    position: relative; z-index: 1; text-align: center; user-select: none;
+  }
+  .hero-badge {
+    position: absolute; bottom: 2.5rem; right: 2.5rem;
+    width: 100px; height: 100px;
+    border-radius: 50%; border: 1px solid rgba(255,255,255,0.4);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; text-align: center;
+    color: white; z-index: 10;
+  }
+  .hero-badge-inner {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700; line-height: 1;
+  }
+  .hero-badge-label {
+    font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; margin-top: 4px;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--text-muted);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    z-index: 5;
+  }
+  .scroll-line {
+    width: 1px; height: 2rem; background: var(--terracotta);
+    animation: scrollDown 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollDown {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* TICKER */
+  .ticker {
+    background: var(--warm-black); color: var(--cream);
+    padding: 1rem 0; overflow: hidden;
+  }
+  .ticker-track {
+    display: flex; gap: 4rem;
+    animation: ticker 20s linear infinite;
+    white-space: nowrap; width: max-content;
+  }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .ticker-item {
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 1.5rem;
+  }
+  .ticker-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--terracotta); }
+
+  /* SERVICES */
+  .services {
+    padding: 8rem 4rem;
+    display: grid; grid-template-columns: 1fr 2fr; gap: 6rem;
+    align-items: start;
+  }
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--terracotta); display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .section-label::before { content: ''; width: 2rem; height: 1px; background: var(--terracotta); }
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.15;
+    font-weight: 400; margin-bottom: 1.5rem;
+  }
+  .section-sub {
+    color: var(--text-muted); line-height: 1.7; font-weight: 300; font-size: 1rem;
+    max-width: 360px;
+  }
+  .services-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5px;
+    background: rgba(26,20,16,0.1);
+  }
+  .service-card {
+    background: var(--cream); padding: 2.5rem 2rem;
+    transition: all 0.3s; cursor: pointer;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px; background: var(--terracotta);
+    transform: scaleY(0); transform-origin: bottom; transition: transform 0.3s;
+  }
+  .service-card:hover { background: var(--warm-black); }
+  .service-card:hover .service-name { color: var(--cream); }
+  .service-card:hover .service-price { color: var(--gold); }
+  .service-card:hover .service-desc { color: rgba(245,240,232,0.6); }
+  .service-card:hover::before { transform: scaleY(1); }
+  .service-num {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 2.5rem; color: rgba(196,99,58,0.15);
+    position: absolute; top: 1rem; right: 1.5rem;
+    transition: color 0.3s;
+  }
+  .service-card:hover .service-num { color: rgba(196,99,58,0.3); }
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; margin-bottom: 0.6rem;
+    transition: color 0.3s;
+  }
+  .service-desc {
+    font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;
+    font-weight: 300; margin-bottom: 1.2rem;
+    transition: color 0.3s;
+  }
+  .service-price {
+    font-size: 0.85rem; letter-spacing: 0.05em; color: var(--terracotta);
+    font-weight: 500; transition: color 0.3s;
+  }
+
+  /* ABOUT */
+  .about {
+    background: var(--warm-black);
+    color: var(--cream);
+    padding: 8rem 4rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  }
+  .about-img {
+    height: 480px;
+    background: linear-gradient(135deg, #3A2E26 0%, #5A4035 50%, #8A6050 100%);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-img-text {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 4rem; color: rgba(255,255,255,0.08);
+  }
+  .about-img::after {
+    content: ''; position: absolute;
+    bottom: -1px; left: -1px; right: -1px; height: 40%;
+    background: linear-gradient(to top, var(--warm-black), transparent);
+  }
+  .about-content .section-label { color: var(--gold); }
+  .about-content .section-label::before { background: var(--gold); }
+  .about h2 { color: var(--cream); }
+  .about p { color: rgba(245,240,232,0.65); line-height: 1.8; font-weight: 300; margin-bottom: 1.5rem; }
+  .about-stats {
+    display: flex; gap: 3rem; margin-top: 3rem;
+    padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 400; color: var(--gold);
+    display: block; line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(245,240,232,0.4); margin-top: 0.5rem; display: block;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    padding: 8rem 4rem; text-align: center;
+    background: var(--blush);
+  }
+  .testimonials .section-label { justify-content: center; }
+  .testimonials .section-label::before { display: none; }
+  .testimonials .section-heading { text-align: center; margin: 0 auto 4rem; max-width: 500px; }
+  .quote-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: rgba(139,113,94,0.15); }
+  .quote-card {
+    background: var(--cream); padding: 3rem 2rem; text-align: left;
+    position: relative;
+  }
+  .quote-mark {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 5rem; color: var(--terracotta); opacity: 0.2;
+    line-height: 0.5; margin-bottom: 1.5rem; display: block;
+  }
+  .quote-text {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 1.1rem; line-height: 1.6; color: var(--warm-black);
+    margin-bottom: 2rem;
+  }
+  .quote-author {
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--terracotta);
+  }
+
+  /* BOOKING */
+  .booking {
+    padding: 8rem 4rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+    background: var(--cream);
+  }
+  .booking-text .section-heading { margin-bottom: 1.5rem; }
+  .booking-text p { color: var(--text-muted); line-height: 1.7; font-weight: 300; margin-bottom: 2rem; }
+  .info-item {
+    display: flex; gap: 1.5rem; align-items: flex-start;
+    padding: 1.2rem 0; border-bottom: 1px solid rgba(26,20,16,0.08);
+  }
+  .info-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    border: 1px solid rgba(196,99,58,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--terracotta); font-size: 0.75rem;
+  }
+  .info-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.3rem; }
+  .info-value { font-size: 0.95rem; color: var(--warm-black); }
+  .booking-form { background: var(--warm-black); padding: 3rem; }
+  .form-title {
+    font-family: 'Playfair Display', serif; font-size: 1.6rem;
+    color: var(--cream); margin-bottom: 2rem;
+  }
+  .form-group { margin-bottom: 1.5rem; }
+  .form-group label {
+    display: block; font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(245,240,232,0.5); margin-bottom: 0.6rem;
+  }
+  .form-group input, .form-group select {
+    width: 100%; background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1); color: var(--cream);
+    padding: 0.9rem 1rem; font-size: 0.95rem; font-family: 'DM Sans', sans-serif;
+    outline: none; transition: border 0.3s;
+    appearance: none;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--terracotta); }
+  .form-group select option { background: var(--warm-black); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .btn-book {
+    width: 100%; background: var(--terracotta); color: white;
+    border: none; padding: 1.1rem; cursor: pointer;
+    font-size: 0.82rem; letter-spacing: 0.15em; text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.3s; margin-top: 0.5rem;
+  }
+  .btn-book:hover { background: var(--gold); }
+
+  /* FOOTER */
+  footer {
+    background: var(--warm-black); color: var(--cream);
+    padding: 4rem 4rem 2rem;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 3rem;
+    padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif; font-size: 1.5rem;
+    color: var(--cream); margin-bottom: 1rem; display: block;
+  }
+  .footer-desc { font-size: 0.9rem; color: rgba(245,240,232,0.45); line-height: 1.7; font-weight: 300; }
+  .footer-col h4 {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.7rem; }
+  .footer-col ul li a {
+    font-size: 0.9rem; color: rgba(245,240,232,0.5); text-decoration: none;
+    font-weight: 300; transition: color 0.3s;
+  }
+  .footer-col ul li a:hover { color: var(--terracotta); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 2rem; font-size: 0.78rem; color: rgba(245,240,232,0.3);
+  }
+  .social-links { display: flex; gap: 1.5rem; }
+  .social-links a {
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(245,240,232,0.4); text-decoration: none; transition: color 0.3s;
+  }
+  .social-links a:hover { color: var(--terracotta); }
+
+  /* ANIMATIONS */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+  .fade-in-delay-1 { transition-delay: 0.15s; }
+  .fade-in-delay-2 { transition-delay: 0.3s; }
+  .fade-in-delay-3 { transition-delay: 0.45s; }
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <a href="#" class="nav-logo">Frisørpikene</a>
+  <ul class="nav-links">
+    <li><a href="#tjenester">Tjenester</a></li>
+    <li><a href="#om-oss">Om oss</a></li>
+    <li><a href="#priser">Priser</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <a href="#booking" class="nav-book">Book time</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag fade-in">Frisørsalong · Oslo</div>
+    <h1 class="fade-in fade-in-delay-1">
+      Din hår&shy;drøm<br>blir <em>virkelighet</em>
+    </h1>
+    <p class="hero-desc fade-in fade-in-delay-2">
+      Vi er et team av lidenskapelige frisører som setter din personlighet i sentrum. Hvert besøk er en opplevelse tilpasset akkurat deg.
+    </p>
+    <div class="hero-cta fade-in fade-in-delay-3">
+      <a href="#booking" class="btn-primary">Book time nå</a>
+      <a href="#tjenester" class="btn-secondary">Se tjenester <span class="arrow">→</span></a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-placeholder">
+      <div class="img-text">Frisør&shy;pikene</div>
+    </div>
+    <div class="hero-badge">
+      <span class="hero-badge-inner">10+</span>
+      <span class="hero-badge-label">År med erfaring</span>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    Scroll
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">Hårklipp<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Farging<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Balayage<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Highlights<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Keratin<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Bryllupsoppstylinger<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Extensions<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Behandlinger<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Hårklipp<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Farging<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Balayage<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Highlights<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Keratin<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Bryllupsoppstylinger<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Extensions<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Behandlinger<span class="ticker-dot"></span></span>
+  </div>
+</div>
+
+<section class="services" id="tjenester">
+  <div class="services-intro">
+    <div class="section-label fade-in">Tjenester</div>
+    <h2 class="section-heading fade-in fade-in-delay-1">Hva vi er best på</h2>
+    <p class="section-sub fade-in fade-in-delay-2">
+      Fra enkle klipp til komplekse fargeprosesser — vi har ekspertisen til å realisere håret du alltid har drømt om.
+    </p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <span class="service-num">01</span>
+      <h3 class="service-name">Hårklipp & Styling</h3>
+      <p class="service-desc">Tilpasset din ansiktsform og livsstil. Vi konsulterer alltid før vi klipper.</p>
+      <span class="service-price">Fra 450 kr</span>
+    </div>
+    <div class="service-card fade-in fade-in-delay-1">
+      <span class="service-num">02</span>
+      <h3 class="service-name">Farging</h3>
+      <p class="service-desc">Heldekkende farger, røtter og kreative fargevalg for enhver smak.</p>
+      <span class="service-price">Fra 850 kr</span>
+    </div>
+    <div class="service-card fade-in fade-in-delay-2">
+      <span class="service-num">03</span>
+      <h3 class="service-name">Balayage & Highlights</h3>
+      <p class="service-desc">Håndmalte teknikker for et naturlig, solkysset resultat med dybde.</p>
+      <span class="service-price">Fra 1 400 kr</span>
+    </div>
+    <div class="service-card fade-in fade-in-delay-3">
+      <span class="service-num">04</span>
+      <h3 class="service-name">Keratin & Behandlinger</h3>
+      <p class="service-desc">Gjenoppbygg og styrk håret med profesjonelle behandlinger fra topp merker.</p>
+      <span class="service-price">Fra 1 100 kr</span>
+    </div>
+    <div class="service-card fade-in">
+      <span class="service-num">05</span>
+      <h3 class="service-name">Oppstylinger</h3>
+      <p class="service-desc">Perfekt til bryllup, prom og spesielle anledninger. Prøveoppstylinger tilbys.</p>
+      <span class="service-price">Fra 900 kr</span>
+    </div>
+    <div class="service-card fade-in fade-in-delay-1">
+      <span class="service-num">06</span>
+      <h3 class="service-name">Extensions</h3>
+      <p class="service-desc">Naturtro extensions med høy kvalitetshår for mer lengde og volum.</p>
+      <span class="service-price">Fra 3 500 kr</span>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="om-oss">
+  <div class="about-img fade-in">
+    <div class="about-img-text">Pikene</div>
+  </div>
+  <div class="about-content">
+    <div class="section-label fade-in">Om oss</div>
+    <h2 class="section-heading fade-in fade-in-delay-1">Vi er frisørpikene</h2>
+    <p class="fade-in fade-in-delay-2">
+      Vi er et engasjert team av dyktige frisører med hjerte for faget. Hos oss handler det ikke bare om håret — det handler om deg som person, og at du skal gå ut med selvtillit og glede.
+    </p>
+    <p class="fade-in fade-in-delay-2">
+      Salongene våre er moderne, men med en varm og personlig atmosfære. Vi bruker kvalitetsprodukter fra ledende merker og holder oss alltid oppdatert på de nyeste trendene.
+    </p>
+    <div class="about-stats fade-in fade-in-delay-3">
+      <div>
+        <span class="stat-num">10+</span>
+        <span class="stat-label">År i bransjen</span>
+      </div>
+      <div>
+        <span class="stat-num">3</span>
+        <span class="stat-label">Salonger i Oslo</span>
+      </div>
+      <div>
+        <span class="stat-num">5K+</span>
+        <span class="stat-label">Fornøyde kunder</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="section-label">Tilbakemeldinger</div>
+  <h2 class="section-heading">Hva kundene sier</h2>
+  <div class="quote-grid">
+    <div class="quote-card fade-in">
+      <span class="quote-mark">"</span>
+      <p class="quote-text">Fantastisk salong! Fikk akkurat det håret jeg hadde vist bilde av, og frisøren ga meg gode råd for vedlikehold hjemme.</p>
+      <span class="quote-author">— Mia K., Oslo</span>
+    </div>
+    <div class="quote-card fade-in fade-in-delay-1">
+      <span class="quote-mark">"</span>
+      <p class="quote-text">Balayagen min ble så vakker. Alle spør meg om hvor jeg gjør håret. Frisørpikene er det beste valget i Oslo!</p>
+      <span class="quote-author">— Lena H., Grünerløkka</span>
+    </div>
+    <div class="quote-card fade-in fade-in-delay-2">
+      <span class="quote-mark">"</span>
+      <p class="quote-text">Profesjonelle, vennlige og utrolig dyktige. Har vært kunde i over 5 år og blir aldri skuffet. Klarer ikke å tenke meg å gå noe annet sted.</p>
+      <span class="quote-author">— Sara T., Majorstua</span>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="booking-text">
+    <div class="section-label fade-in">Book time</div>
+    <h2 class="section-heading fade-in fade-in-delay-1">Kom innom oss</h2>
+    <p class="fade-in fade-in-delay-2">Book en tid som passer deg. Vi ser frem til å ta imot deg i en av våre salonger.</p>
+    <div class="fade-in fade-in-delay-2">
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="info-label">Adresse</div>
+          <div class="info-value">Oslo sentrum & omegn</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🕐</div>
+        <div>
+          <div class="info-label">Åpningstider</div>
+          <div class="info-value">Man–Fre 09:00–19:00 · Lør 09:00–17:00</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div>
+          <div class="info-label">Telefon</div>
+          <div class="info-value">Kontakt oss via Fixit-appen</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="booking-form fade-in fade-in-delay-1">
+    <h3 class="form-title">Send forespørsel</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Fornavn</label>
+        <input type="text" placeholder="Anna">
+      </div>
+      <div class="form-group">
+        <label>Etternavn</label>
+        <input type="text" placeholder="Hansen">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>E-postadresse</label>
+      <input type="email" placeholder="anna@example.no">
+    </div>
+    <div class="form-group">
+      <label>Tjeneste</label>
+      <select>
+        <option>Velg tjeneste</option>
+        <option>Hårklipp & Styling</option>
+        <option>Farging</option>
+        <option>Balayage & Highlights</option>
+        <option>Keratin & Behandlinger</option>
+        <option>Oppstylinger</option>
+        <option>Extensions</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Ønsket dato</label>
+      <input type="date">
+    </div>
+    <button class="btn-book">Send forespørsel</button>
+  </div>
+</section>
+
+<footer id="kontakt">
+  <div class="footer-top">
+    <div>
+      <span class="footer-logo">Frisørpikene</span>
+      <p class="footer-desc">Din lokale frisørsalong i Oslo. Vi er her for å gi deg den beste håropplevelsen, gang etter gang.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Tjenester</h4>
+      <ul>
+        <li><a href="#">Hårklipp</a></li>
+        <li><a href="#">Farging</a></li>
+        <li><a href="#">Balayage</a></li>
+        <li><a href="#">Highlights</a></li>
+        <li><a href="#">Extensions</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Salong</h4>
+      <ul>
+        <li><a href="#">Om oss</a></li>
+        <li><a href="#">Teamet vårt</a></li>
+        <li><a href="#">Prisliste</a></li>
+        <li><a href="#">Gavekort</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Kontakt</h4>
+      <ul>
+        <li><a href="#">Book via Fixit</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">finn.no anmeldelser</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Frisørpikene. Alle rettigheter forbeholdt.</span>
+    <div class="social-links">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">Fixit</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+document.querySelectorAll('.btn-book').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.textContent = '✓ Forespørsel mottatt!';
+    btn.style.background = '#8A9E8C';
+    setTimeout(() => {
+      btn.textContent = 'Send forespørsel';
+      btn.style.background = '';
+    }, 3000);
+  });
+});
+</script>
+</body>
+</html>
